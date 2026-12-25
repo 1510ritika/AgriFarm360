@@ -1,11 +1,12 @@
+
 import { useState, useEffect } from "react";
 import chaffcutters from "../data/chaffcutters";
 import pheromones from "../data/pheromones";
 import organicProducts from "../data/organicProducts";
-import organicPapaya from "../data/organicPapaya";
+import organicLemon from "../data/organicLemon";
 import organicJaggery from "../data/organicJaggery";
 import sprayers from "../data/sprayers";
-import farmProducts from "../data/farmProducts"; // ✅ new import
+import farmProducts from "../data/farmProducts"; // new import
 
 export default function Products() {
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -16,23 +17,25 @@ export default function Products() {
   const categories = [
     { name: "Chaff Cutters", data: chaffcutters },
     { name: "Phermone Traps", data: pheromones },
-    { name: "Organic Products", data: organicProducts },
-    { name: "Organic Papaya", data: organicPapaya },
+    { name: "Organic Manure", data: organicProducts },
+    { name: "Lemon", data: organicLemon },
     { name: "Organic Jaggery", data: organicJaggery },
     { name: "Sprayers & HTP Pumps", data: sprayers },
-    { name: "Goat & Sheep Farm", data: farmProducts }, // ✅ new category
+    { name: "Goat & Sheep Farm", data: farmProducts },
   ];
 
   useEffect(() => {
     if (selectedCategory) {
-      const category = categories.find((cat) => cat.name === selectedCategory);
+      const category = categories.find(
+        (cat) => cat.name === selectedCategory
+      );
       setSelectedCategoryData(category ? category.data : []);
     }
   }, [selectedCategory]);
 
   const isOrganicCategory =
-    selectedCategory === "Organic Products" ||
-    selectedCategory === "Organic Papaya" ||
+    selectedCategory === "Organic Manure" ||
+    selectedCategory === "Lemon" ||
     selectedCategory === "Organic Jaggery";
 
   return (
@@ -76,38 +79,37 @@ export default function Products() {
 
             {/* Goat & Sheep Farm Category */}
             {selectedCategory === "Goat & Sheep Farm" ? (
-  <div className="flex flex-col gap-6 items-center">
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
-      {selectedCategoryData.map((item, idx) =>
-        item.type === "video" ? (
-          <video
-            key={idx}
-            src={item.src}
-            controls
-            className="h-40 w-full object-cover rounded-lg"
-          />
-        ) : (
-          <img
-            key={idx}
-            src={item.src}
-            alt={item.alt}
-            className="h-40 w-full object-cover rounded-lg"
-          />
-        )
-      )}
-    </div>
+              <div className="flex flex-col gap-6 items-center">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
+                  {selectedCategoryData.map((item, idx) =>
+                    item.type === "video" ? (
+                      <video
+                        key={idx}
+                        src={item.src}
+                        controls
+                        className="h-40 w-full object-cover rounded-lg"
+                      />
+                    ) : (
+                      <img
+                        key={idx}
+                        src={item.src}
+                        alt={item.alt}
+                        className="h-40 w-full object-cover rounded-lg"
+                      />
+                    )
+                  )}
+                </div>
 
-    {/* Single Enquiry Button at the end */}
-    <button
-      onClick={() => setEnquiryProduct({ name: "Goat & Sheep Farm" })}
-      className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition mt-4"
-    >
-      Contact for Enquiry
-    </button>
-  </div>
-
-            
-              
+                {/* Single Enquiry Button at the end */}
+                <button
+                  onClick={() =>
+                    setEnquiryProduct({ name: "Goat & Sheep Farm" })
+                  }
+                  className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition mt-4"
+                >
+                  Contact for Enquiry
+                </button>
+              </div>
             ) : isOrganicCategory ? (
               // Organic Products Category
               <div className="space-y-6">
@@ -148,11 +150,14 @@ export default function Products() {
 
                     {/* Description */}
                     <div className="text-gray-700 mt-2 space-y-1">
-                      {Object.entries(product.description).map(([key, value], i) => (
-                        <p key={i}>
-                          <span className="font-semibold">{key}:</span> {value}
-                        </p>
-                      ))}
+                      {Object.entries(product.description).map(
+                        ([key, value], i) => (
+                          <p key={i}>
+                            <span className="font-semibold">{key}:</span>{" "}
+                            {value}
+                          </p>
+                        )
+                      )}
 
                       {/* Benefits */}
                       {product.benefits && product.benefits.length > 0 && (
@@ -191,10 +196,15 @@ export default function Products() {
                     className="bg-white rounded-2xl shadow-md p-4 flex flex-col items-center text-center hover:shadow-lg transition"
                   >
                     <img
-                      src={product.images ? product.images[0] : product.image}
+                      src={
+                        product.images
+                          ? product.images[0]
+                          : product.image
+                      }
                       alt={product.name}
                       className="h-40 w-auto object-contain mb-4 rounded-lg"
                     />
+
                     <h3 className="text-lg font-semibold text-green-700">
                       {product.name}
                     </h3>
@@ -209,6 +219,7 @@ export default function Products() {
                             </span>
                           </p>
                         )}
+
                         {product.description?.targetPest && (
                           <p className="text-gray-600 text-sm">
                             Target Pest:{" "}
@@ -227,6 +238,7 @@ export default function Products() {
                       >
                         View Details
                       </button>
+
                       <button
                         onClick={() => setEnquiryProduct(product)}
                         className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
@@ -279,18 +291,20 @@ export default function Products() {
               {typeof selectedProduct.description === "string" ? (
                 <p>{selectedProduct.description}</p>
               ) : (
-                Object.entries(selectedProduct.description).map(([key, value], i) => (
-                  <p key={i}>
-                    <span className="font-semibold capitalize">
-                      {key.replace(/([A-Z])/g, " $1")}:
-                    </span>{" "}
-                    {typeof value === "object"
-                      ? JSON.stringify(value)
-                          .replace(/[{}"]/g, "")
-                          .replace(/,/g, ", ")
-                      : value}
-                  </p>
-                ))
+                Object.entries(selectedProduct.description).map(
+                  ([key, value], i) => (
+                    <p key={i}>
+                      <span className="font-semibold capitalize">
+                        {key.replace(/([A-Z])/g, " $1")}:
+                      </span>{" "}
+                      {typeof value === "object"
+                        ? JSON.stringify(value)
+                            .replace(/[{}"]/g, "")
+                            .replace(/,/g, ", ")
+                        : value}
+                    </p>
+                  )
+                )
               )}
             </div>
 
@@ -321,6 +335,7 @@ export default function Products() {
             <h3 className="text-lg font-bold text-green-700 mb-4">
               Enquiry for {enquiryProduct.name}
             </h3>
+
             <p className="text-gray-600 mb-6">
               Please contact us on WhatsApp at{" "}
               <a
