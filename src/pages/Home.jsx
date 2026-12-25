@@ -18,22 +18,19 @@ import cc2 from "../assets/cc2.jpg";
 import cc4 from "../assets/cc4.jpg";
 import cc5 from "../assets/cc5.jpg";
 import cc6 from "../assets/cc6.png";
-import cc9 from "../assets/cc13.jpg";
-import cc10 from "../assets/cc14.jpg";
-import cc11 from "../assets/cc15.png";
+
 
 import jaggeryFine from "../assets/jaggery-fine.jpg";
 import jaggeryGranules from "../assets/jaggery-granules.jpg";
 import jaggeryCert1 from "../assets/jaggery-cert1.jpg";
 import jaggeryCert2 from "../assets/jaggery-cert2.png";
 
-import papaya1 from "../assets/papaya1.jpg";
-import papaya2 from "../assets/papaya2.jpg";
-import papaya3 from "../assets/papaya3.jpg";
-import papaya4 from "../assets/papaya4.jpg";
-import papaya5 from "../assets/papaya5.jpg";
-import papaya6 from "../assets/papaya6.jpg";
-import papaya7 from "../assets/papaya7.jpg";
+import lemon1 from "../assets/lemon1.jpg";
+import lemon2 from "../assets/lemon2.jpg";
+import lemon3 from "../assets/lemon3.webp";
+import lemon4 from "../assets/lemon4.jpg";
+import lemon5 from "../assets/lemon5.webp";
+
 
 import fomImg from "../assets/fom.jpg";
 import ghanajeevamrutaImg from "../assets/ghanajeevamruta.jpg"; 
@@ -85,15 +82,14 @@ export default function Home() {
   const backgrounds = [farm1, farm2, farm3];
 
   const images = [
-    cc1, cc2, cc4, cc5, cc6, cc9, cc10, cc11,
+    cc1, cc2, cc4, cc5, cc6,
     jaggeryFine, jaggeryGranules, jaggeryCert1, jaggeryCert2,
-    papaya1, papaya2, papaya3, papaya4, papaya5, papaya6, papaya7,
     fomImg, ghanajeevamrutaImg, cowDungCakeImg, goMutraImg, lfomImg,
     clmLure, dbmLure, esbLure, fruitFly, gulabiFly, helicOLure,
     melonFly, mvLure, ysbLure, whiteGrub, tomatoLure, thrips2Lure,
     thripsLure, spodLureF, spodOLure, redPalmLure, pomoLure,
     brinjalLure, beetleLure, bactroceraMinax,
-    sprayer1, sprayer2, sprayer3, sprayer4, sprayer5, sprayer6, sprayer7, sprayer8
+    sprayer1, sprayer2, sprayer3, sprayer4, sprayer5, sprayer6, sprayer7, sprayer8,lemon1,lemon2,lemon3,lemon4,lemon5
   ];
 
   const [shuffledImages, setShuffledImages] = useState([]);
