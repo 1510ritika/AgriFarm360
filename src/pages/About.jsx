@@ -11,7 +11,6 @@ export default function About() {
           <h2 className="font-semibold text-lg">Management</h2>
           <ul className="mt-2 text-gray-700 space-y-1">
             <li><b>Owner:</b> Satish B Patil</li>
-            <li><b>Goat Farm Manager:</b> Mallu Tuppad — 8660570728</li>
             <li><b>Agri Farm Manager:</b> Mahantesh — 6363475984</li>
           </ul>
         </div>
