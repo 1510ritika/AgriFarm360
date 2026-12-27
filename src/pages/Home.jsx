@@ -12,12 +12,21 @@ import farm1 from "../assets/farm1.jpg";
 import farm2 from "../assets/farm2.jpg";
 import farm3 from "../assets/farm3.jpg";
 
+
+
 // Products & other images
 import cc1 from "../assets/cc1.jpg";
 import cc2 from "../assets/cc2.jpg";
 import cc4 from "../assets/cc4.jpg";
 import cc5 from "../assets/cc5.jpg";
 import cc6 from "../assets/cc6.png";
+import w1 from "../assets/w1.jpeg";
+import goats1 from "../assets/goats1.jpg";
+import goats2 from "../assets/goats2.jpg";
+import farmg2 from "../assets/farmg2.jpg";
+import farmg4 from "../assets/farmg4.jpg";
+import farmg5 from "../assets/farmg5.jpg";
+
 
 
 import jaggeryFine from "../assets/jaggery-fine.jpg";
@@ -82,14 +91,15 @@ export default function Home() {
   const backgrounds = [farm1, farm2, farm3];
 
   const images = [
-    cc1, cc2, cc4, cc5, cc6,
+    cc1, cc2, cc4, cc5, cc6,w1,
     jaggeryFine, jaggeryGranules, jaggeryCert1, jaggeryCert2,
     fomImg, ghanajeevamrutaImg, cowDungCakeImg, goMutraImg, lfomImg,
     clmLure, dbmLure, esbLure, fruitFly, gulabiFly, helicOLure,
     melonFly, mvLure, ysbLure, whiteGrub, tomatoLure, thrips2Lure,
     thripsLure, spodLureF, spodOLure, redPalmLure, pomoLure,
     brinjalLure, beetleLure, bactroceraMinax,
-    sprayer1, sprayer2, sprayer3, sprayer4, sprayer5, sprayer6, sprayer7, sprayer8,lemon1,lemon2,lemon3,lemon4,lemon5
+    sprayer1, sprayer2, sprayer3, sprayer4, sprayer5, sprayer6, sprayer7, sprayer8,lemon1,lemon2,lemon3,lemon4,lemon5,
+    goats1, goats2, farmg2, farmg4, farmg5
   ];
 
   const [shuffledImages, setShuffledImages] = useState([]);

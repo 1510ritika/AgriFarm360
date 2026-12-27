@@ -3,28 +3,36 @@ import React, { useState } from "react";
 // Images & Videos
 import goats1 from "../assets/goats1.jpg";
 import goats2 from "../assets/goats2.jpg";
-import sheep1 from "../assets/sheep1.jpg";
-import farmg1 from "../assets/farmg1.jpg";
 import farmg2 from "../assets/farmg2.jpg";
-import farmg3 from "../assets/farmg3.jpg";
 import farmg4 from "../assets/farmg4.jpg";
 import farmg5 from "../assets/farmg5.jpg";
+import w1 from "../assets/w1.jpeg";
 import farmVideo2 from "../assets/farmVideo2.mp4";
 import farmVideo3 from "../assets/farmVideo3.mp4";
+import wv1 from "../assets/wv1.mp4";
+import wv2 from "../assets/wv2.mp4";
+import wv3 from "../assets/wv3.mp4";
+import wv4 from "../assets/wv4.mp4";
+import wv5 from "../assets/wv5.mp4";
+import wv6 from "../assets/wv6.mp4";
 
 
 // Farm Media
 const farmMedia = [
   { type: "image", src: goats1, alt: "Goats grazing" },
   { type: "image", src: goats2, alt: "Goat herd" },
-  { type: "image", src: sheep1, alt: "Sheep herd" },
-  { type: "image", src: farmg1, alt: "Farm scene 1" },
+  { type: "image", src: w1, alt: "Farm scene 1" },
   { type: "image", src: farmg2, alt: "Farm scene 2" },
-  { type: "image", src: farmg3, alt: "Farm scene 3" },
   { type: "image", src: farmg4, alt: "Farm scene 4" },
   { type: "image", src: farmg5, alt: "Farm scene 5" },
   { type: "video", src: farmVideo2, alt: "Farm tour 2" },
   { type: "video", src: farmVideo3, alt: "Farm tour 3" },
+  { type: "video", src: wv1, alt: "Farm tour 4" },
+  { type: "video", src: wv2, alt: "Farm tour 5" },
+  { type: "video", src: wv3, alt: "Farm tour 6" },
+  { type: "video", src: wv4, alt: "Farm tour 7" },
+  { type: "video", src: wv5, alt: "Farm tour 8" },
+  { type: "video", src: wv6, alt: "Farm tour 9" },
 ];
 
 // Livestock
@@ -34,12 +42,6 @@ const livestockCategories = [
     description: "Healthy, vaccinated goats available for breeding or meat purposes.",
     priceRange: "₹8,000 - ₹15,000",
     image: goats1,
-  },
-  {
-    name: "Sheep",
-    description: "Healthy sheep for sale, suitable for meat or breeding purposes.",
-    priceRange: "₹7,000 - ₹12,000",
-    image: sheep1,
   },
 ];
 
@@ -67,7 +69,7 @@ export default function FarmPage({ onEnquireClick }) {
   return (
     <div className="min-h-screen bg-green-100 pt-24 space-y-12">
       <h1 className="text-3xl font-bold text-center text-green-800 mb-8">
-        Amrit Goat & Sheep Farm
+        Amrit Goat Farm
       </h1>
 
       {/* Directions */}
